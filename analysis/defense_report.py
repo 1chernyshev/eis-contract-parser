@@ -1,5 +1,6 @@
 """Воспроизводимый срез: SQLite backup, агрегаты, проверки качества и скоринга.
-Запуск: .venv/bin/python analysis/defense_report.py --db data/snapshots/defense-2026-11-11.db --out analysis/defense-2026-11-11.json
+Запуск для среза защиты:
+.venv/bin/python analysis/defense_report.py --db data/snapshots/defense-2026-11-23.db --out /tmp/defense-2026-11-23-check.json --as-of 2026-11-23
 Первичное создание копии выполняется отдельно через sqlite3.Connection.backup.
 """
 import argparse,sqlite3,json,hashlib,sys,statistics,random
@@ -57,9 +58,9 @@ def analyze(path,as_of):
    'Нет данных об обращениях за кредитом: отсутствие аванса не доказывает кассовый разрыв.',
    'Скоринг экспертный, не вероятность выдачи кредита; устойчивость не равна бизнес-качеству.',
    'Тип предмета определяется ключевыми словами, регион по ИНН относится к регистрации.',
-   'Порог 8 контрактов зависит от длины наблюдений; карточки уже известных контрактов не обновляются.']}
+   'Порог 8 контрактов зависит от длины наблюдений. Обновление известных карточек ограничено приоритетным сегментом и лимитом загрузок.']}
  c.close();return results
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);p.add_argument('--as-of',default='2026-11-11');a=p.parse_args()
- Path(a.out).write_text(json.dumps(analyze(a.db,date.fromisoformat(a.as_of)),ensure_ascii=False,indent=2)+'\n')
+ p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);p.add_argument('--as-of',required=True,type=date.fromisoformat,help='Дата расчета в формате ГГГГ-ММ-ДД');a=p.parse_args()
+ Path(a.out).write_text(json.dumps(analyze(a.db,a.as_of),ensure_ascii=False,indent=2)+'\n')
  print(a.out)
