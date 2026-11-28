@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from tender_radar.scoring import (  # noqa: E402
+from eis_contract_parser.scoring import (  # noqa: E402
     WEIGHTS, Lead, duration_part, freshness_part, is_excluded_org, score_lead, size_part,
 )
 

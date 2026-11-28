@@ -3,11 +3,11 @@ import argparse
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from tender_radar.db import Database
-from tender_radar.fetch_status import track_fetch, FetchAlreadyRunning
-from tender_radar import cli
-from tender_radar.client import BlockedError
-from tender_radar.parsers import parse_contract_card, parse_contract_search
+from eis_contract_parser.db import Database
+from eis_contract_parser.fetch_status import track_fetch, FetchAlreadyRunning
+from eis_contract_parser import cli
+from eis_contract_parser.client import BlockedError
+from eis_contract_parser.parsers import parse_contract_card, parse_contract_search
 
 class FetchStatusTests(unittest.TestCase):
     def setUp(self):

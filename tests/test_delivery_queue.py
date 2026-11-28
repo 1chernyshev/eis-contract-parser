@@ -3,9 +3,9 @@ from pathlib import Path
 from datetime import date
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from tender_radar import digest,cli
-from tender_radar.db import Database
-from tender_radar.network import error_kind
+from eis_contract_parser import digest,cli
+from eis_contract_parser.db import Database
+from eis_contract_parser.network import error_kind
 import socket,urllib.error
 D=date(2026,11,11)
 class QueueTests(unittest.TestCase):

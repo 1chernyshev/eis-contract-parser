@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from collections import Counter,defaultdict
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from tender_radar.scoring import rank,WEIGHTS,score_lead
+from eis_contract_parser.scoring import rank,WEIGHTS,score_lead
 
 def analyze(path,as_of):
  c=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True);c.row_factory=sqlite3.Row

@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from datetime import date
 from unittest.mock import patch
-from tender_radar.bot import respond, process_update, ranked, poll_once, TelegramError
-from tender_radar.bot_state import State, Filters, parse_filters
-from tender_radar.db import Database
-from tender_radar.digest import select_leads
+from eis_contract_parser.bot import respond, process_update, ranked, poll_once, TelegramError
+from eis_contract_parser.bot_state import State, Filters, parse_filters
+from eis_contract_parser.db import Database
+from eis_contract_parser.digest import select_leads
 
 TODAY = date(2026, 11, 4)
 class BotTests(unittest.TestCase):
@@ -77,7 +77,7 @@ class BotTests(unittest.TestCase):
         self.assertIn('/filter',self.ask('/start'))
         self.assertIn('Неизвестная',self.ask('/oops'))
         self.assertIn('от 1 до 20',self.ask('/leads 999'))
-        self.assertIn('Поставщики',self.ask('/leads@tender_radar_vc_bot'))
+        self.assertIn('Поставщики',self.ask('/leads@example_bot'))
 
     def update(self, chat=123, sender=123, kind='private', text='/stats'):
         return {'update_id':1,'message':{'chat':{'id':chat,'type':kind},'from':{'id':sender},'text':text}}
@@ -109,7 +109,7 @@ class BotTests(unittest.TestCase):
         from unittest.mock import Mock
         api=Mock()
         api.call.return_value=[{'update_id':10}, {'update_id':11}, {'update_id':12}]
-        with patch('tender_radar.bot.process_update',side_effect=[True,False]):
+        with patch('eis_contract_parser.bot.process_update',side_effect=[True,False]):
             with self.assertRaises(TelegramError):
                 poll_once(api,{},self.db_path,self.state)
         self.assertEqual(self.state.get('offset'),11)

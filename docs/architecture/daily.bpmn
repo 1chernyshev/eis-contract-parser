@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_daily" targetNamespace="https://tender-radar.local/model">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_daily" targetNamespace="https://eis-contract-parser.local/model">
   <bpmn:error id="StageError" name="Ненулевой результат стадии" errorCode="stage_failure"/>
   <bpmn:process id="Process_daily" name="Ежедневный запуск — AS IS" isExecutable="false">
     <bpmn:documentation>Модель запуска run_daily.sh. Внутренние циклы сбора свернуты. BPMN-движок не используется.</bpmn:documentation>
@@ -78,7 +78,7 @@
     <bpmn:sequenceFlow id="f13" sourceRef="DigestError" targetRef="Pending" name=""/>
   </bpmn:process>
   <bpmn:collaboration id="Collaboration_daily">
-    <bpmn:participant id="MainPool" name="Tender Radar" processRef="Process_daily"/>
+    <bpmn:participant id="MainPool" name="Парсер ЕИС" processRef="Process_daily"/>
     <bpmn:participant id="EIS" name="ЕИС"/>
     <bpmn:participant id="TG" name="Telegram API"/>
     <bpmn:messageFlow id="m1" sourceRef="Fetch" targetRef="EIS" name="HTTPS"/>

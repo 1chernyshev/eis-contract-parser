@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.tender-radar.digest-retry</string>
+	<string>com.eis-contract-parser.digest-retry</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/cherny_shevv/Projects/tender-radar/.venv/bin/python</string>
+		<string>/absolute/path/to/eis-contract-parser/.venv/bin/python</string>
 		<string>-W</string>
 		<string>ignore</string>
 		<string>-m</string>
-		<string>tender_radar</string>
+		<string>eis_contract_parser</string>
 		<string>digest</string>
 		<string>--retry-pending</string>
 	</array>
 	<key>StandardErrorPath</key>
-	<string>/Users/cherny_shevv/Projects/tender-radar/logs/digest-retry.err.log</string>
+	<string>/absolute/path/to/eis-contract-parser/logs/digest-retry.err.log</string>
 	<key>StandardOutPath</key>
-	<string>/Users/cherny_shevv/Projects/tender-radar/logs/digest-retry.out.log</string>
+	<string>/absolute/path/to/eis-contract-parser/logs/digest-retry.out.log</string>
 	<key>StartCalendarInterval</key>
 	<array>
 		<dict>
@@ -180,6 +180,6 @@
 	<key>ThrottleInterval</key>
 	<integer>30</integer>
 	<key>WorkingDirectory</key>
-	<string>/Users/cherny_shevv/Projects/tender-radar/src</string>
+	<string>/absolute/path/to/eis-contract-parser/src</string>
 </dict>
 </plist>

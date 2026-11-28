@@ -4,9 +4,9 @@ from pathlib import Path
 from datetime import date
 from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from tender_radar.parsers import parse_contract_card,_advance_pct,_date
-from tender_radar.db import Database,SCHEMA
-from tender_radar.scoring import rank,freshness_part
+from eis_contract_parser.parsers import parse_contract_card,_advance_pct,_date
+from eis_contract_parser.db import Database,SCHEMA
+from eis_contract_parser.scoring import rank,freshness_part
 FIXTURE=Path(__file__).parent/'fixtures/contract_card.html'
 TODAY=date(2026,11,12)
 

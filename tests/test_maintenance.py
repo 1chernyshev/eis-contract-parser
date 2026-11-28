@@ -10,10 +10,10 @@ from unittest.mock import Mock
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tender_radar.db import Database
-from tender_radar.client import BlockedError
-from tender_radar.maintenance import maintain_cards, validate_card
-from tender_radar.parsers import parse_contract_card
+from eis_contract_parser.db import Database
+from eis_contract_parser.client import BlockedError
+from eis_contract_parser.maintenance import maintain_cards, validate_card
+from eis_contract_parser.parsers import parse_contract_card
 
 HTML = (Path(__file__).parent / 'fixtures/contract_card.html').read_text()
 TODAY = date(2026, 11, 13)

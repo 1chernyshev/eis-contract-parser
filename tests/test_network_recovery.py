@@ -11,9 +11,9 @@ from datetime import date
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tender_radar import bot, digest
-from tender_radar.bot_state import State
-from tender_radar.db import Database
+from eis_contract_parser import bot, digest
+from eis_contract_parser.bot_state import State
+from eis_contract_parser.db import Database
 
 
 class RecoveryTests(unittest.TestCase):

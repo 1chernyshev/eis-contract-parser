@@ -18,7 +18,7 @@ from .scoring import rank
 from .network import error_kind
 
 log = logging.getLogger(__name__)
-HELP = ('<b>Tender Radar</b>\n'
+HELP = ('<b>Парсер реестра контрактов ЕИС</b>\n'
         '/today — сбор за сегодня и подходящие новые поставщики\n'
         '/leads — топ-7 поставщиков за последние 14 дней; /leads 20 — до 20\n'
         '/stats — база и сбор за последние 7 дней\n'

@@ -1,4 +1,4 @@
-"""Command-line entry point: `python -m tender_radar fetch|stats`."""
+"""Command-line entry point: `python -m eis_contract_parser fetch|stats`."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .db import Database
 from .parsers import parse_contract_card, parse_contract_search, parse_total_records
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = ROOT / "data" / "tender_radar.db"
+DB_PATH = ROOT / "data" / "eis_contracts.db"
 RAW_DIR = ROOT / "data" / "raw"
 
 SEARCH_PATH = "/epz/contract/search/results.html"
@@ -230,7 +230,7 @@ def cmd_stats(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="tender_radar")
+    parser = argparse.ArgumentParser(prog="eis_contract_parser")
     sub = parser.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch", help="fetch recent contracts from the ЕИС registry")
     f.add_argument("--pages", type=int, default=1)

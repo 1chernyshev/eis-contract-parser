@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tender_radar.parsers import (  # noqa: E402
+from eis_contract_parser.parsers import (  # noqa: E402
     parse_contract_card,
     parse_contract_search,
     parse_total_records,

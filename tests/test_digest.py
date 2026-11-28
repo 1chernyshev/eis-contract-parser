@@ -9,11 +9,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from tender_radar.db import Database  # noqa: E402
-from tender_radar.digest import (  # noqa: E402
+from eis_contract_parser.db import Database  # noqa: E402
+from eis_contract_parser.digest import (  # noqa: E402
     TELEGRAM_LIMIT, build_messages, format_lead, select_leads, short_name, _ensure_table,
 )
-from tender_radar.scoring import Lead  # noqa: E402
+from eis_contract_parser.scoring import Lead  # noqa: E402
 
 TODAY = date(2026, 10, 27)
 

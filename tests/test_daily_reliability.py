@@ -14,8 +14,8 @@ from urllib.error import URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from tender_radar import cli, digest
-from tender_radar.db import Database
+from eis_contract_parser import cli, digest
+from eis_contract_parser.db import Database
 
 
 class DailyReliabilityTests(unittest.TestCase):

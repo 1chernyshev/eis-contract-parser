@@ -11,8 +11,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tender_radar.db import SCHEMA
-from tender_radar.scoring import rank
+from eis_contract_parser.db import SCHEMA
+from eis_contract_parser.scoring import rank
 
 
 def demonstrate():

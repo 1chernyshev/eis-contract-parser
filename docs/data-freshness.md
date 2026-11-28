@@ -1,4 +1,4 @@
-# Актуальность данных Tender Radar
+# Актуальность карточек ЕИС
 
 Рабочая база продолжает обновляться. Для защиты используется фиксированная
 копия SQLite от 23 ноября 2026 года. [Агрегаты среза](../analysis/defense-2026-11-23.json)
@@ -24,7 +24,7 @@
 массового обхода истории нет. Параметры ежедневного запуска:
 
 ```sh
-python -m tender_radar backfill-contacts --limit 20 --refresh-limit 5 --refresh-days 7 --delay 10 --keep-raw
+python -m eis_contract_parser backfill-contacts --limit 20 --refresh-limit 5 --refresh-days 7 --delay 10 --keep-raw
 ```
 
 ## Сохранение

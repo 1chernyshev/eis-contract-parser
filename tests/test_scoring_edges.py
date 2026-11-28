@@ -9,9 +9,9 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tender_radar.db import Database
-from tender_radar.scoring import rank, is_excluded_org
-from tender_radar import cli
+from eis_contract_parser.db import Database
+from eis_contract_parser.scoring import rank, is_excluded_org
+from eis_contract_parser import cli
 
 TODAY = date(2026, 11, 13)
 

@@ -124,7 +124,7 @@ def select_leads(conn: sqlite3.Connection, today: date, top: int, fresh_days: in
 
 def build_messages(leads: list[Lead], today: date, data_as_of: date | None = None, info: str = "") -> list[str]:
     """Текст дайджеста, разбитый на сообщения не длиннее лимита Telegram."""
-    header = f"<b>Tender Radar, {today.strftime('%d.%m.%Y')}</b>"
+    header = f"<b>Парсер реестра контрактов ЕИС, {today.strftime('%d.%m.%Y')}</b>"
     if data_as_of is not None and data_as_of < today:
         header += f"\nПоследняя загрузка карточек: {data_as_of.strftime('%d.%m.%Y')}. Сегодня база не обновлялась."
     if info:

@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tender_radar.client import EisClient, CA_BUNDLE
+from eis_contract_parser.client import EisClient, CA_BUNDLE
 
 
 class Page(http.server.BaseHTTPRequestHandler):
